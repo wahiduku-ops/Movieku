@@ -7,27 +7,56 @@
 <style>
 body{margin:0;background:#0f0f0f;color:#fff;font-family:sans-serif}
 header{background:#e50914;padding:16px;text-align:center;font-size:24px;font-weight:bold}
-.search{display:block;width:90%;max-width:500px;margin:15px auto;padding:12px;border-radius:20px;border:none}
+.search{display:block;width:90%;max-width:500px;margin:15px auto;padding:12px;border-radius:20px;border:none;outline:none}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
 .card{background:#1c1c1c;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:10px}
 .card img{width:100%;height:220px;object-fit:cover}
-.card button{background:#e50914;color:#fff;border:none;padding:8px 15px;border-radius:20px;margin-top:8px}
+.card button{background:#e50914;color:#fff;border:none;padding:8px 15px;border-radius:20px;margin-top:8px;cursor:pointer}
+#player{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;padding:15px}
+#player iframe{width:100%;height:70vw;max-height:400px;border:none;border-radius:10px;margin-top:60px}
+#player h2{text-align:center}
+#player button{display:block;margin:20px auto;background:#e50914;color:#fff;border:none;padding:10px 20px;border-radius:20px}
 .footer{text-align:center;padding:20px;color:#888}
 </style>
 </head>
 <body>
 <header>MOVIEKU</header>
-<input class="search" placeholder="Cari film...">
-<div class="grid">
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg"><div>Avengers Endgame</div><button>Tonton</button></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg"><div>Spider-Man No Way Home</div><button>Tonton</button></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg"><div>Interstellar</div><button>Tonton</button></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg"><div>The Batman</div><button>Tonton</button></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg"><div>Top Gun Maverick</div><button>Tonton</button></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"><div>Joker</div><button>Tonton</button></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg"><div>Fast X</div><button>Tonton</button></div>
-<div class="card"><img src="https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg"><div>Avatar 2</div><button>Tonton</button></div>
+<input class="search" id="cari" onkeyup="filter()" placeholder="Cari film...">
+
+<div id="player">
+<h2 id="judulFilm"></h2>
+<iframe id="video" allowfullscreen></iframe>
+<button onclick="tutup()">Tutup</button>
+</div>
+
+<div class="grid" id="list">
+<div class="card"><img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg"><div>Avengers Endgame</div><button onclick="tonton('Avengers Endgame Trailer','TcMBFSGVi1c')">Tonton</button></div>
+<div class="card"><img src="https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg"><div>Spider-Man No Way Home</div><button onclick="tonton('Spider-Man No Way Home Trailer','JfVOs4VSpmA')">Tonton</button></div>
+<div class="card"><img src="https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg"><div>Interstellar</div><button onclick="tonton('Interstellar Trailer','zSWdZVtXT7E')">Tonton</button></div>
+<div class="card"><img src="https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg"><div>The Batman</div><button onclick="tonton('The Batman Trailer','mqqft2x_Aa4')">Tonton</button></div>
+<div class="card"><img src="https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg"><div>Top Gun Maverick</div><button onclick="tonton('Top Gun Maverick Trailer','giXco2jaZ_4')">Tonton</button></div>
+<div class="card"><img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"><div>Joker</div><button onclick="tonton('Joker Trailer','zAGVQLHvwOY')">Tonton</button></div>
+<div class="card"><img src="https://image.tmdb.org/t/p/w500/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg"><div>Fast X</div><button onclick="tonton('Fast X Trailer','aOb15GVF5II')">Tonton</button></div>
+<div class="card"><img src="https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg"><div>Avatar 2</div><button onclick="tonton('Avatar 2 Trailer','d9MyW72ELq0')">Tonton</button></div>
 </div>
 <div class="footer">MOVIEKU - 8 Film Pilihan</div>
+<script>
+function tonton(judul,id){
+document.getElementById('judulFilm').innerText=judul;
+document.getElementById('video').src='https://www.youtube.com/embed/'+id+'?autoplay=1';
+document.getElementById('player').style.display='block';
+}
+function tutup(){
+document.getElementById('player').style.display='none';
+document.getElementById('video').src='';
+}
+function filter(){
+let q=document.getElementById('cari').value.toLowerCase();
+let cards=document.querySelectorAll('.card');
+cards.forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
 </body>
 </html>
